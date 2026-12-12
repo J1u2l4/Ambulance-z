@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F7F9FC">
+  <title>Ambulance | Emergency Response Service</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+</head>
+<body>
+  <main id="homeScreen" class="screen">
+    <div class="page">
+      <header class="header">
+        <div class="logo">+</div>
+        <div class="brand">
+          <div class="brand-name">Ambulance</div>
+          <div class="brand-subtitle">EMERGENCY RESPONSE SERVICE</div>
+        </div>
+        <button class="profile-button" type="button" aria-label="Profile">:</button>
+      </header>
+
+      <section class="introduction">
+        <p class="greeting">Emergency assistance</p>
+        <h1>Help is just a<br><span>request away.</span></h1>
+        <p class="description">Request ambulance assistance and provide your location so an authorised driver can find you.</p>
+      </section>
+
+      <section class="emergency-card">
+        <div class="emergency-icon">+</div>
+        <h2>Need an ambulance?</h2>
+        <p class="card-description">Submit an emergency request with your pickup location and contact information.</p>
+        <label class="input-label" for="phoneInput">Contact phone number *</label>
+        <input id="phoneInput" class="phone-input" type="tel" inputmode="numeric" maxlength="10" placeholder="Enter your phone number" autocomplete="tel">
+        <p class="input-hint">The ambulance driver will use this number to contact you.</p>
+        <button id="requestButton" class="request-button" type="button">
+          <span id="requestButtonText">REQUEST AN AMBULANCE</span><span class="arrow">→</span>
+        </button>
+        <p class="card-footer">Your phone number and GPS location will be saved before continuing.</p>
+      </section>
+
+      <section class="how-section">
+        <h2>How it works</h2>
+        <div class="step">
+          <div class="step-number">1</div>
+          <div><h3>Submit your request</h3><p>Provide your contact details and allow the app to obtain your pickup location.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div><h3>Driver receives your details</h3><p>An authorised driver can view the request and its pickup location.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div><h3>Assistance is coordinated</h3><p>The driver can use navigation to reach the provided location.</p></div>
+        </div>
+      </section>
+
+      <aside class="notice">
+        <h3>Important</h3>
+        <p>This application is not a replacement for existing emergency services. If you need urgent medical assistance, contact your local emergency service directly as well.</p>
+      </aside>
+    </div>
+  </main>
+
+  <main id="locationScreen" class="screen hidden">
+    <div class="location-page">
+      <h1 class="location-title">Pickup location</h1>
+      <p class="location-description">This is the pickup location saved when you submitted your ambulance request.</p>
+
+      <div class="map-container"><div id="patientMap"></div><div id="mapPlaceholder" class="map-placeholder"><div class="spinner"></div><strong>Loading pickup location...</strong></div></div>
+
+      <section id="busyCard" class="busy-card hidden">
+        <div class="busy-icon">!</div>
+        <h2>AMBULANCE BUSY</h2>
+        <p class="busy-description">The AMBULANCE is currently responding to another emergency.</p>
+        <p class="busy-footer">Please use private transport as it is unknown when the AMBULANCE will be back OR! try again later.</p>
+      </section>
+
+      <section id="countdownCard" class="countdown-card">
+        <p class="countdown-message">Please remain available on your phone while your request is processed.</p>
+        <div id="countdownNumber" class="countdown-number">30.000s</div>
+        <p class="countdown-footer">This timer is not an ambulance arrival estimate and does not confirm dispatch.</p>
+        <button id="abortButton" class="abort-button" type="button">ABORT AMBULANCE</button>
+      </section>
+
+      <section class="location-card">
+        <h2>Your coordinates</h2>
+        <p id="latitudeText" class="coordinate-text">Latitude: Loading...</p>
+        <p id="longitudeText" class="coordinate-text">Longitude: Loading...</p>
+        <p id="accuracyText" class="accuracy-text">Accuracy: Loading...</p>
+        <p class="saved-text">Location loaded from this device's local storage.</p>
+      </section>
+
+      <section class="location-card">
+        <h2>Request status</h2>
+        <p id="requestMessage" class="message">Loading your saved pickup location...</p>
+        <div id="statusLoader" class="spinner small-spinner"></div>
+        <p id="requestError" class="error hidden"></p>
+        <p id="phoneLoaded" class="saved-text hidden">Contact number loaded successfully.</p>
+        <button id="backHomeButton" class="back-home-button" type="button">Back</button>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>
